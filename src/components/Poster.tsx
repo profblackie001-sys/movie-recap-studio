@@ -7,7 +7,7 @@ function hash(s: string) {
 }
 
 /** Typographic generated poster (no external poster API needed). */
-export function Poster({ title, year, className = "" }: { title: string; year?: number; className?: string }) {
+export function Poster({ title, year, className = "" }: { title: string; year?: number | undefined; className?: string }) {
   const h = hash(title) % 360;
   return (
     <div

@@ -14,7 +14,7 @@ export class AiError extends Error {
 
 /** Streams a gateway call server-side and returns parsed JSON from the final text. */
 export async function runJson<T>(system: string, prompt: string): Promise<T> {
-  const apiKey = process.env.LOVABLE_API_KEY;
+  const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) throw new AiError("AI is not configured.", 401);
 
   let runId: string | undefined;

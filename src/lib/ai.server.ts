@@ -44,10 +44,8 @@ export async function runJson<T>(system: string, prompt: string): Promise<T> {
 
   const result = streamText({
     model: provider.responses(MODEL),
-    messages: [
-      { role: "system", content: system + "\nRespond ONLY with a single valid JSON object. No markdown fences." },
-      { role: "user", content: prompt },
-    ],
+    instructions: system + "\nRespond ONLY with a single valid JSON object. No markdown fences.",
+    messages: [{ role: "user", content: prompt }],
     providerOptions: {
       openai: {
         forceReasoning: true,

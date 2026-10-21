@@ -57,11 +57,11 @@ function Projects() {
       ) : (
         <div className="mt-8 space-y-8">
           {groups.map((g) => (
-            <section key={g[0].movieTitle} className="flex gap-5">
-              <Poster title={g[0].movieTitle} year={g[0].year} className="hidden w-24 shrink-0 sm:flex" />
+            <section key={g[0]!.movieTitle} className="flex gap-5">
+              <Poster title={g[0]!.movieTitle} year={g[0]!.year} className="hidden w-24 shrink-0 sm:flex" />
               <div className="flex-1">
                 <h2 className="font-display text-xl font-bold">
-                  {g[0].movieTitle} {g[0].year && <span className="text-muted-foreground">({g[0].year})</span>}
+                  {g[0]!.movieTitle} {g[0]!.year && <span className="text-muted-foreground">({g[0]!.year})</span>}
                 </h2>
                 <div className="mt-3 space-y-2">
                   {g.map((p) => (

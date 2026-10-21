@@ -69,7 +69,10 @@ function Studio() {
   }, [search.project, search.title, search.year]);
 
   const run = async () => {
-    if (!title.trim()) return toast.error("Enter a movie title");
+    if (!title.trim()) {
+      toast.error("Enter a movie title");
+      return;
+    }
     setLoading(true);
     try {
       const recap = await gen({

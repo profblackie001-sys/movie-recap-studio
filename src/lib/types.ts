@@ -32,7 +32,7 @@ export interface Recap {
 export interface Project {
   id: string;
   movieTitle: string;
-  year?: number;
+  year?: number | undefined;
   mode: Mode;
   recap: Recap;
   shorts: Recap[];

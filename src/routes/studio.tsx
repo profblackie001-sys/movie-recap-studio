@@ -311,7 +311,7 @@ function Output({
           </div>
           <div className="space-y-3">
             {recap.scenes.map((s, i) => {
-              const newChapter = i === 0 || recap.scenes[i - 1].chapter !== s.chapter;
+              const newChapter = i === 0 || recap.scenes[i - 1]?.chapter !== s.chapter;
               return (
                 <div key={i}>
                   {newChapter && (

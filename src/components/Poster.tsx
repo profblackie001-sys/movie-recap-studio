@@ -18,7 +18,7 @@ export function Poster({ title, year, className = "" }: { title: string; year?: 
     >
       <Film className="h-4 w-4 opacity-60" />
       <div>
-        <div className="font-display text-lg font-bold leading-tight tracking-tight line-clamp-4">{title}</div>
+        <div className="font-display text-lg font-bold leading-tight tracking-tight line-clamp-4 break-words hyphens-auto">{title}</div>
         {year ? <div className="mt-1 font-mono text-xs opacity-70">{year}</div> : null}
       </div>
     </div>

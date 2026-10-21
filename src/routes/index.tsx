@@ -131,7 +131,7 @@ function Discover() {
                   <Sparkles className="mt-0.5 h-3 w-3 shrink-0" />
                   <span className="line-clamp-2">{m.hook}</span>
                 </p>
-                <Button size="sm" className="mt-auto w-full translate-y-0 pt-0" onClick={() => create(m)}>
+                <Button size="sm" className="mt-3 w-full" onClick={() => create(m)}>
                   <Wand2 className="h-3.5 w-3.5" /> Create Recap
                 </Button>
               </div>

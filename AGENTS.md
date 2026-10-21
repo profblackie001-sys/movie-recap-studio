@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- AI calls live in `src/lib/ai.server.ts` (server-only, streamed via Lovable AI Gateway) and are exposed through server functions in `src/lib/recap.functions.ts`; keeps the key and prompts off the client.
+- Recap projects are stored in browser localStorage (`src/lib/projects.ts`); no accounts were requested, so no backend database yet.

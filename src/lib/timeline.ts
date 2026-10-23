@@ -66,8 +66,7 @@ export function timelineCuts(recap: Recap, fps: number) {
   return recap.scenes.map((scene, index) => {
     const sourceIn = Math.round(sceneStart(scene) * fps);
     const frames = Math.round(clipSeconds(scene) * fps);
-    const speechFrames = Math.ceil((narrationSeconds(scene.narration) + 0.25) * fps);
-    const timelineFrames = Math.max(frames, speechFrames);
+    const timelineFrames = frames;
     const cut = { scene, index, sourceIn, frames, recordIn: cursor, recordOut: cursor + timelineFrames, timelineFrames, voiceover: `inputs/vo_scene_${String(index + 1).padStart(2, "0")}.mp3` };
     cursor += timelineFrames;
     return cut;

@@ -242,6 +242,7 @@ function Output({
   extracting: boolean;
 }) {
   const [copied, setCopied] = useState(false);
+  const [autoEditorOpen, setAutoEditorOpen] = useState(false);
   const script = scriptText(recap);
   const words = wordCount(script);
   const slug = project.movieTitle.toLowerCase().replace(/\W+/g, "-");
@@ -280,8 +281,18 @@ function Output({
           <Button variant="secondary" onClick={() => download(`${slug}-script.txt`, script, "text/plain")}>
             <Download className="h-4 w-4" /> .txt
           </Button>
+          <Button variant="secondary" onClick={() => setAutoEditorOpen(true)}>
+            <Clapperboard className="h-4 w-4" /> Auto-Editor
+          </Button>
         </div>
       </div>
+
+      <AutoEditorModal
+        open={autoEditorOpen}
+        onOpenChange={setAutoEditorOpen}
+        project={project}
+        recap={recap}
+      />
 
       {(project.mode === "long" || project.shorts.length > 0) && (
         <div className="mt-5 flex flex-wrap items-center gap-2">

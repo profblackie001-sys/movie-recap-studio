@@ -14,6 +14,8 @@ export const Route = createFileRoute("/projects")({
       { name: "description", content: "All your saved movie recap scripts, organized by film." },
       { property: "og:title", content: "Projects & History — Recap Studio" },
       { property: "og:description", content: "All your saved movie recap scripts, organized by film." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Projects,

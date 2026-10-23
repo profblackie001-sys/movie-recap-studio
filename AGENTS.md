@@ -11,3 +11,5 @@
 
 - AI calls live in `src/lib/ai.server.ts` (server-only, streamed via Lovable AI Gateway) and are exposed through server functions in `src/lib/recap.functions.ts`; keeps the key and prompts off the client.
 - Recap projects are stored in browser localStorage (`src/lib/projects.ts`); no accounts were requested, so no backend database yet.
+- Auto-Editor UI is isolated into focused dialog tools; pure validation and interchange exports share frame-aligned timing helpers for consistent cut placement.
+- Timeline assembly exports preserve source cut lengths at normal speed and use estimated, cut-bounded voiceover references; Python remains the rendering authority for motion, underflow and BGM.

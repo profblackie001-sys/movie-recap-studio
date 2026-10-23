@@ -216,7 +216,7 @@ def mix_bgm(video: Path, cfg: dict, out_file: str) -> None:
 
     expr = f"{base}"
     for start, end in points:
-        expr = f"if(between(t\\,{start:.3f}\\,{end:.3f})\\,{ducked}\\,{expr})"
+        expr = f"if(between(t\\\\,{start:.3f}\\\\,{end:.3f})\\\\,{ducked}\\\\,{expr})"
 
     run(["ffmpeg", "-y", "-i", str(video), "-stream_loop", "-1", "-i", str(bgm),
          "-filter_complex",

@@ -2,15 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { Check, Clock, Copy, Download, FileText, Loader2, Scissors, Upload, Wand2, Type } from "lucide-react";
+import { Check, Clapperboard, Clock, Copy, Download, FileText, Loader2, Scissors, Upload, Wand2, Type } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { generateRecap, extractShorts } from "@/lib/recap.functions";
 import { download, getProject, readTime, saveProject, scriptText, toMarkdown, wordCount } from "@/lib/projects";
+import { AUTO_EDITOR_PY, DEFAULT_CONFIG, FOLDER_SETUP, buildContract, type AutoEditorConfig } from "@/lib/autoeditor";
 import type { Mode, Project, Recap } from "@/lib/types";
 
 export const Route = createFileRoute("/studio")({

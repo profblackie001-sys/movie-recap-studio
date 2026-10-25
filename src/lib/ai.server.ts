@@ -12,8 +12,59 @@ export class AiError extends Error {
   }
 }
 
-/** Streams a gateway call server-side and returns parsed JSON from the final text. */
+function parseJson<T>(text: string): T {
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start < 0 || end < 0) throw new AiError("AI returned an empty response.", 500);
+  return JSON.parse(text.slice(start, end + 1)) as T;
+}
+
+/** Fallback: user's own Google Gemini key (no Lovable credits). */
+async function runGemini<T>(system: string, prompt: string): Promise<T> {
+  const key = process.env["GEMINI_API_KEY"];
+  if (!key) throw new AiError("Gemini key is not configured.", 401);
+  const res = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: system + "\nRespond ONLY with a single valid JSON object." }],
+        },
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json" },
+      }),
+    },
+  );
+  const body = (await res.json().catch(() => null)) as any;
+  if (!res.ok) {
+    throw new AiError(
+      res.status === 429
+        ? "Gemini free limit reached — wait a minute and try again."
+        : body?.error?.message ?? "Gemini request failed.",
+      res.status,
+    );
+  }
+  const text: string =
+    body?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ??
+    "";
+  return parseJson<T>(text);
+}
+
+/** Tries Lovable AI first; falls back to Gemini when credits are out or AI is unavailable. */
 export async function runJson<T>(system: string, prompt: string): Promise<T> {
+  const hasGemini = !!process.env["GEMINI_API_KEY"];
+  try {
+    return await runGateway<T>(system, prompt);
+  } catch (e) {
+    const status = e instanceof AiError ? e.status : 500;
+    if (hasGemini && [401, 402, 403].includes(status)) return runGemini<T>(system, prompt);
+    throw e;
+  }
+}
+
+async function runGateway<T>(system: string, prompt: string): Promise<T> {
   const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) throw new AiError("AI is not configured.", 401);
 

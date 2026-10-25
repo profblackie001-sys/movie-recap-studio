@@ -14,9 +14,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Discover Recap-Worthy Movies — Recap Studio" },
-      { name: "description", content: "AI picks of trending films, hidden gems and thrillers scored for recap potential." },
+      { name: "description", content: "Live TMDB picks of trending films, hidden gems and thrillers scored for recap potential." },
       { property: "og:title", content: "Discover Recap-Worthy Movies — Recap Studio" },
-      { property: "og:description", content: "AI picks of trending films, hidden gems and thrillers scored for recap potential." },
+      { property: "og:description", content: "Live TMDB picks of trending films, hidden gems and thrillers scored for recap potential." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -58,7 +58,7 @@ function Discover() {
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Discovery Engine</p>
         <h1 className="mt-2 font-display text-4xl font-bold tracking-tight md:text-5xl">Find your next viral recap</h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          AI-curated films scored for twists, stakes and retention. One click sends a movie to the studio.
+          Live TMDB films scored for twists, stakes and retention. One click sends a movie to the studio.
         </p>
       </header>
 

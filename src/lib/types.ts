@@ -8,6 +8,8 @@ export interface Movie {
   score: number;
   hook: string;
   category?: string;
+  posterUrl?: string | undefined;
+  tmdbId?: number;
 }
 
 export interface Scene {

@@ -114,7 +114,7 @@ function Discover() {
               key={m.title + m.year}
               className="group flex gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/40"
             >
-              <Poster title={m.title} year={m.year} className="w-28 shrink-0" />
+              <Poster title={m.title} year={m.year} src={m.posterUrl} className="w-28 shrink-0 self-start" />
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="font-display text-lg font-bold leading-tight">{m.title}</h3>

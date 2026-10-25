@@ -7,8 +7,28 @@ function hash(s: string) {
 }
 
 /** Typographic generated poster (no external poster API needed). */
-export function Poster({ title, year, className = "" }: { title: string; year?: number | undefined; className?: string }) {
+export function Poster({
+  title,
+  year,
+  src,
+  className = "",
+}: {
+  title: string;
+  year?: number | undefined;
+  src?: string | undefined;
+  className?: string;
+}) {
   const h = hash(title) % 360;
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt={`${title} poster`}
+        loading="lazy"
+        className={`aspect-[2/3] rounded-lg border border-border object-cover ${className}`}
+      />
+    );
+  }
   return (
     <div
       className={`relative flex aspect-[2/3] flex-col justify-between overflow-hidden rounded-lg border border-border p-3 ${className}`}

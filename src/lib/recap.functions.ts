@@ -5,18 +5,12 @@ import type { Movie, Recap } from "./types";
 const SYS =
   "You are an expert movie recap scriptwriter for YouTube recap channels. You write gripping, present-tense, second-person-free narration that hooks viewers instantly.";
 
+/** Movie discovery uses TMDB only — never Lovable AI credits. */
 export const discoverMovies = createServerFn({ method: "POST" })
   .inputValidator(z.object({ category: z.string().max(80), query: z.string().max(200).optional() }))
-  .handler(async ({ data }) => {
-    const { runJson } = await import("./ai.server");
-    const ask = data.query
-      ? `Find up to 6 real movies matching the search "${data.query}" (best match first).`
-      : `Suggest 9 real movies in the category "${data.category}" that are ideal for movie recap videos (strong twists, clear stakes, visual set pieces). Mix well-known and lesser-known picks.`;
-    const res = await runJson<{ movies: Movie[] }>(
-      SYS,
-      `${ask}\nReturn {"movies":[{"title":string,"year":number,"genres":string[] (max 3),"plot":string (2 sentences, light spoilers),"score":number 1-100 recap potential,"hook":string (1 sentence why it works as a recap)}]}`,
-    );
-    return res.movies ?? [];
+  .handler(async ({ data }): Promise<Movie[]> => {
+    const { searchMovies, categoryMovies } = await import("./tmdb.server");
+    return data.query ? searchMovies(data.query) : categoryMovies(data.category);
   });
 
 const recapShape = `{"scenes":[{"n":number,"chapter":string,"narration":string,"visual":string (precise shot to cut to),"timecode":string ("HH:MM:SS" estimated position in the film),"duration":string (clip length e.g. "6s")}],"titles":string[5 high-CTR titles],"description":string (SEO YouTube description with a spoiler warning line and chapter timestamps like 00:00 Hook),"tags":string[15],"hashtags":string[8 including #]}`;

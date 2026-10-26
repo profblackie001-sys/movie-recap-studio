@@ -21,12 +21,23 @@ function parseJson<T>(text: string): T {
 
 /** Fallback: user's own Google Gemini key (no Lovable credits). */
 async function runGemini<T>(system: string, prompt: string): Promise<T> {
+  try {
+    return await callGemini<T>("gemini-3.5-flash", system, prompt);
+  } catch (e) {
+    const status = e instanceof AiError ? e.status : 500;
+    if (status === 401 || status === 403) throw e;
+    return callGemini<T>("gemini-3.5-flash-lite", system, prompt);
+  }
+}
+
+async function callGemini<T>(model: string, system: string, prompt: string): Promise<T> {
   const key = process.env["GEMINI_API_KEY"];
   if (!key) throw new AiError("Gemini key is not configured.", 401);
   const res = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
       method: "POST",
+      signal: AbortSignal.timeout(45000),
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         systemInstruction: {
@@ -36,7 +47,9 @@ async function runGemini<T>(system: string, prompt: string): Promise<T> {
         generationConfig: { responseMimeType: "application/json" },
       }),
     },
-  );
+  ).catch(() => {
+    throw new AiError("Gemini took too long to respond.", 504);
+  });
   const body = (await res.json().catch(() => null)) as any;
   if (!res.ok) {
     throw new AiError(

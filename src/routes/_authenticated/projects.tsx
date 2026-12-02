@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Poster } from "@/components/Poster";
 import { deleteProject, download, scriptText, toMarkdown, useProjects, wordCount } from "@/lib/projects";
 
-export const Route = createFileRoute("/projects")({
+export const Route = createFileRoute("/_authenticated/projects")({
   head: () => ({
     meta: [
       { title: "Projects & History — Recap Studio" },

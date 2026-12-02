@@ -14,7 +14,7 @@ import { generateRecap, extractShorts } from "@/lib/recap.functions";
 import { download, getProject, readTime, saveProject, scriptText, toMarkdown, wordCount } from "@/lib/projects";
 import type { Mode, Project, Recap } from "@/lib/types";
 
-export const Route = createFileRoute("/studio")({
+export const Route = createFileRoute("/_authenticated/studio")({
   validateSearch: z.object({
     title: z.string().optional(),
     year: z.number().optional(),

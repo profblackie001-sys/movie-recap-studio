@@ -4,13 +4,17 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { Clapperboard, Compass, FolderKanban, Wand2 } from "lucide-react";
+import { Clapperboard, Compass, FolderKanban, LogOut, Wand2 } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { AuthProvider, useAuth } from "@/lib/auth";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -115,7 +119,7 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 const nav = [
-  { to: "/", label: "Discover", icon: Compass },
+  { to: "/discover", label: "Discover", icon: Compass },
   { to: "/studio", label: "Studio", icon: Wand2 },
   { to: "/projects", label: "Projects", icon: FolderKanban },
 ] as const;
@@ -125,32 +129,69 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-screen flex-col md:flex-row">
-        <aside className="flex shrink-0 items-center gap-1 border-b border-sidebar-border bg-sidebar px-3 py-2 md:sticky md:top-0 md:h-screen md:w-56 md:flex-col md:items-stretch md:border-b-0 md:border-r md:px-3 md:py-5">
-          <div className="mr-3 flex items-center gap-2 px-2 md:mb-8 md:mr-0">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-              <Clapperboard className="h-4 w-4" />
-            </div>
-            <span className="font-display text-lg font-bold tracking-tight">Recap Studio</span>
-          </div>
-          {nav.map(({ to, label, icon: Icon }) => (
-            <Link
-              key={to}
-              to={to}
-              activeOptions={{ exact: to === "/" }}
-              className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
-              activeProps={{ className: "bg-sidebar-accent text-foreground" }}
-            >
-              <Icon className="h-4 w-4" />
-              <span className="hidden sm:inline">{label}</span>
-            </Link>
-          ))}
-        </aside>
-        <main className="min-w-0 flex-1">
-          <Outlet />
-        </main>
-      </div>
-      <Toaster theme="dark" />
+      <AuthProvider queryClient={queryClient}>
+        <RootLayout />
+      </AuthProvider>
     </QueryClientProvider>
+  );
+}
+
+function RootLayout() {
+  const { user, signOut } = useAuth();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isWorkspaceRoute = ["/discover", "/studio", "/projects"].includes(pathname);
+
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Couldn't sign out.");
+    }
+  };
+
+  return (
+    <>
+      {isWorkspaceRoute && user ? (
+        <div className="flex min-h-screen flex-col md:flex-row">
+          <aside className="flex shrink-0 flex-col gap-3 border-b border-sidebar-border bg-sidebar px-3 py-3 md:sticky md:top-0 md:h-screen md:w-56 md:border-b-0 md:border-r md:px-3 md:py-5">
+            <div className="flex items-center justify-between gap-2 px-2">
+              <div className="flex min-w-0 items-center gap-2">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                  <Clapperboard className="h-4 w-4" />
+                </div>
+                <span className="truncate font-display text-lg font-bold">Recap Studio</span>
+              </div>
+              <Button type="button" size="sm" variant="ghost" onClick={() => void handleSignOut()}>
+                <LogOut className="h-4 w-4" />
+                <span>Sign out</span>
+              </Button>
+            </div>
+            <nav aria-label="Workspace" className="flex flex-wrap gap-1 md:flex-col">
+              {nav.map(({ to, label, icon: Icon }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  activeOptions={{ exact: to === "/discover" }}
+                  className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
+                  activeProps={{ className: "bg-sidebar-accent text-foreground" }}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span>{label}</span>
+                </Link>
+              ))}
+            </nav>
+            <p className="mt-auto hidden truncate px-3 text-xs text-muted-foreground md:block" title={user.email ?? undefined}>
+              {user.email}
+            </p>
+          </aside>
+          <main className="min-w-0 flex-1">
+            <Outlet />
+          </main>
+        </div>
+      ) : (
+        <Outlet />
+      )}
+      <Toaster theme="dark" />
+    </>
   );
 }

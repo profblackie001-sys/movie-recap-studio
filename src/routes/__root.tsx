@@ -161,9 +161,15 @@ function RootLayout() {
                 </div>
                 <span className="truncate font-display text-lg font-bold">Recap Studio</span>
               </div>
-              <Button type="button" size="sm" variant="ghost" onClick={() => void handleSignOut()}>
+              <Button
+                type="button"
+                size="icon"
+                variant="ghost"
+                aria-label="Sign out"
+                title="Sign out"
+                onClick={() => void handleSignOut()}
+              >
                 <LogOut className="h-4 w-4" />
-                <span>Sign out</span>
               </Button>
             </div>
             <nav aria-label="Workspace" className="flex flex-wrap gap-1 md:flex-col">

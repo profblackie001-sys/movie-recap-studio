@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, Clapperboard, Loader2, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { POST_AUTH_PATH } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/reset-password")({
@@ -50,7 +51,7 @@ function ResetPassword() {
       setError(updateError.message);
       return;
     }
-    await navigate({ to: "/discover", replace: true });
+    await navigate({ to: POST_AUTH_PATH, replace: true });
   };
 
   return (

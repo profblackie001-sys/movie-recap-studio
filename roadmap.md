@@ -9,6 +9,7 @@
 - [x] Signup, login, password reset, and account sign-out UI
 - [x] Require sign-in to access discovery, studio, and saved projects
 - [x] Connect auth state to the root shell and hide workspace navigation on public auth pages
+- [x] Send successful signup, sign-in, and password recovery directly to Studio
 - [x] Verify signed-out route access and the sign-in screen
 
 Recap projects remain browser-local; account-based syncing was not requested.

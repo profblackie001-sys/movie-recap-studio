@@ -4,7 +4,7 @@ import { Clapperboard, Loader2, LockKeyhole, Mail } from "lucide-react";
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useAuth } from "@/lib/auth";
+import { POST_AUTH_PATH, useAuth } from "@/lib/auth";
 import { lovable } from "@/integrations/lovable/index";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -35,7 +35,7 @@ function AuthPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!authLoading && user) void navigate({ to: "/discover", replace: true });
+    if (!authLoading && user) void navigate({ to: POST_AUTH_PATH, replace: true });
   }, [authLoading, navigate, user]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -58,14 +58,14 @@ function AuthPage() {
         });
         if (signupError) throw signupError;
         if (data.session) {
-          await navigate({ to: "/discover", replace: true });
+          await navigate({ to: POST_AUTH_PATH, replace: true });
         } else {
           setMessage("Check your email to confirm your account, then return here to sign in.");
         }
       } else {
         const { error: signinError } = await supabase.auth.signInWithPassword({ email, password });
         if (signinError) throw signinError;
-        await navigate({ to: "/discover", replace: true });
+        await navigate({ to: POST_AUTH_PATH, replace: true });
       }
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "Couldn't complete that request.");
@@ -80,7 +80,7 @@ function AuthPage() {
     try {
       const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin });
       if (result.error) throw result.error;
-      if (!result.redirected) await navigate({ to: "/discover", replace: true });
+      if (!result.redirected) await navigate({ to: POST_AUTH_PATH, replace: true });
     } catch (providerError) {
       setError(providerError instanceof Error ? providerError.message : "Couldn't start sign in.");
       setBusy(false);

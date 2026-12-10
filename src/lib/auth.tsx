@@ -10,6 +10,8 @@ type AuthContextValue = {
   signOut: () => Promise<void>;
 };
 
+export const POST_AUTH_PATH = "/studio" as const;
+
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children, queryClient }: { children: ReactNode; queryClient: QueryClient }) {
